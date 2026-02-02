@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashish ❤️ Aditi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.7)),
+    url('bg.jpeg') center/cover no-repeat;
+  z-index: -1;
+}
+
+/* Sections */
+section {
+  min-height: 100vh;
+  padding: 70px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Titles */
+.handwritten {
+  font-family: 'Pacifico', cursive;
+  font-size: 3rem;
+}
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+}
+p {
+  max-width: 720px;
+  line-height: 1.7;
+  font-size: 1.1rem;
+}
+
+/* Gallery */
+.gallery {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  padding: 30px 10px;
+}
+.gallery img {
+  height: 320px;
+  border-radius: 22px;
+}
+
+/* Buttons */
+button {
+  margin-top: 25px;
+  padding: 14px 32px;
+  border: none;
+  border-radius: 40px;
+  font-size: 1.05rem;
+  cursor: pointer;
+  background: #ff6f91;
+  color: white;
+}
+
+/* GAME AREA */
+#gameArea {
+  position: relative;
+  width: 260px;
+  height: 300px;
+  border: 2px dashed rgba(255,255,255,0.4);
+  border-radius: 20px;
+  margin-top: 25px;
+  overflow: hidden;
+}
+
+/* Falling heart */
+#fallingHeart {
+  position: absolute;
+  top: -40px;
+  font-size: 2.8rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Sparkles */
+.sparkle {
+  position: absolute;
+  font-size: 16px;
+  animation: sparkle 0.8s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes sparkle {
+  to {
+    transform: translateY(-40px) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Heart frame */
+#heartFrame {
+  width: 220px;
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+  border: 4px solid #ff6f91;
+  box-shadow: 0 0 25px rgba(255,111,145,0.6);
+  clip-path: path(
+    "M110 190
+     C20 120 0 60 55 35
+     C85 20 110 45 110 45
+     C110 45 135 20 165 35
+     C220 60 200 120 110 190 Z"
+  );
+  margin-top: 25px;
+}
+
+/* Image */
+#heartFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Mask */
+#heartMask {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.85);
+  transition: height 0.5s ease;
+}
+
+/* Proposal */
+.proposal {
+  position: relative;
+  margin-top: 30px;
+}
+.no {
+  background: #999;
+  position: absolute;
+  left: 140px;
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp 4s linear forwards;
+  pointer-events: none;
+}
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section>
+  <div class="handwritten">Ashish ❤️ Aditi</div>
+  <p>We found each other in 2025, and life felt complete.</p>
+  <button onclick="playMusic()">Play our song 🎶</button>
+</section>
+
+<!-- GALLERY -->
+<section>
+  <h1>Our Engagement 💍</h1>
+  <div class="gallery">
+    <img src="p1.jpeg"><img src="p2.jpeg"><img src="p3.jpeg">
+    <img src="p4.jpeg"><img src="p5.jpeg"><img src="p6.jpeg">
+  </div>
+</section>
+
+<!-- GAME -->
+<section>
+  <h1>Before one big question…</h1>
+  <p>Catch the falling heart ❤️</p>
+
+  <div id="gameArea">
+    <div id="fallingHeart">❤️</div>
+  </div>
+
+  <div id="heartFrame">
+    <img src="heart-photo.jpeg">
+    <div id="heartMask"></div>
+  </div>
+
+  <p id="gameText">
+    Catches: <span id="score">0</span>/3 |
+    Missed: <span id="missed">0</span>
+  </p>
+</section>
+
+<!-- PROPOSAL -->
+<section id="proposalSection">
+  <h1>Forever Us ❤️</h1>
+  <p>
+    One lifetime isn’t enough for me to love you.<br>
+    I want to find you and choose you in every life.
+  </p>
+
+  <h1 style="margin-top:35px;">Aditi, will you marry me? 💖</h1>
+
+  <div class="proposal">
+    <button onclick="yesClicked()">YES 💕</button>
+    <button class="no" id="noBtn">NO 😜</button>
+  </div>
+</section>
+
+<audio id="music" src="song.mp3"></audio>
+
+<script>
+function playMusic() {
+  document.getElementById("music").play();
+}
+
+/* GAME LOGIC */
+let score = 0;
+let missed = 0;
+let speed = 4;
+
+const fallingHeart = document.getElementById("fallingHeart");
+const gameArea = document.getElementById("gameArea");
+const mask = document.getElementById("heartMask");
+const scoreText = document.getElementById("score");
+const missText = document.getElementById("missed");
+
+let fallInterval;
+
+function startFall() {
+  let top = -40;
+  const left = Math.random() * (gameArea.clientWidth - 40);
+  fallingHeart.style.left = left + "px";
+  fallingHeart.style.top = top + "px";
+
+  clearInterval(fallInterval);
+  fallInterval = setInterval(() => {
+    top += speed;
+    fallingHeart.style.top = top + "px";
+
+    if (top > gameArea.clientHeight) {
+      missed++;
+      missText.innerText = missed;
+      startFall();
+    }
+  }, 20);
+}
+
+fallingHeart.addEventListener("click", (e) => {
+  score++;
+  scoreText.innerText = score;
+  speed += 1;
+
+  sparkle(e.clientX, e.clientY);
+
+  if (score === 1) mask.style.height = "66%";
+  if (score === 2) mask.style.height = "33%";
+  if (score === 3) {
+    mask.style.height = "0%";
+    fallingHeart.style.display = "none";
+    clearInterval(fallInterval);
+    celebrate();
+    setTimeout(() => {
+      document.getElementById("proposalSection")
+        .scrollIntoView({ behavior: "smooth" });
+    }, 1500);
+    return;
+  }
+
+  startFall();
+});
+
+startFall();
+
+/* Sparkle */
+function sparkle(x, y) {
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement("div");
+    s.className = "sparkle";
+    s.innerText = "✨";
+    s.style.left = x + Math.random()*20 - 10 + "px";
+    s.style.top = y + Math.random()*20 - 10 + "px";
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 800);
+  }
+}
+
+/* Celebrate */
+function celebrate() {
+  document.getElementById("gameText").innerText =
+    "You already have my heart ❤️";
+
+  for (let i = 0; i < 30; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "❤️";
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 4000);
+  }
+}
+
+/* FUNNY NO */
+const noBtn = document.getElementById("noBtn");
+const texts = [
+  "Nice try 😜",
+  "Nope 😂",
+  "Still NO? 🤨",
+  "You’re stuck 💍",
+  "Try YES ❤️"
+];
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", moveNo);
+
+function moveNo() {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 120 - 60;
+  noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  noBtn.innerText = texts[Math.floor(Math.random() * texts.length)];
+}
+
+/* YES */
+function yesClicked() {
+  document.body.innerHTML =
+    "<h1 style='color:white;text-align:center;margin-top:40vh;font-family:Playfair Display;'>I can’t wait to spend forever with you ❤️💍</h1>";
+}
+</script>
+
+</body>
+</html>
